@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Main Program - Full Digital Clock</title>
+<style>
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Courier New', Courier, monospace;
+}
+#clock {
+  font-size: 70px;
+  color: #ffcc00;
+  padding: 30px 60px;
+  border: 3px solid #ffcc00;
+  border-radius: 15px;
+  background-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 30px #ffcc00, 0 0 60px #ff9900;
+  text-shadow: 0 0 10px #ff9900, 0 0 20px #ff6600;
+  transition: all 0.3s ease-in-out;
+}
+</style>
+</head>
+<body>
+<div id="clock">Loading...</div>
+<script>
+function updateClock() {
+  const now = new Date();
+  let hours = now.getHours();
+  let minutes = now.getMinutes();
+  let seconds = now.getSeconds();
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  hours = hours ? hours : 12;
+  const hh = String(hours).padStart(2, '0');
+  const mm = String(minutes).padStart(2, '0');
+  const ss = String(seconds).padStart(2, '0');
+  const timeString = `${hh}:${mm}:${ss} ${ampm}`;
+  document.getElementById("clock").textContent = timeString;
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
